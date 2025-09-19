@@ -58,6 +58,7 @@
             font-weight: bold;
             display: flex;
             align-items: center;
+            cursor: pointer;
         }
         
         .logo i {
@@ -79,6 +80,7 @@
             text-decoration: none;
             font-weight: 500;
             transition: color 0.3s;
+            cursor: pointer;
         }
         
         nav ul li a:hover {
@@ -114,6 +116,7 @@
             color: white;
             font-size: 1.2rem;
             position: relative;
+            cursor: pointer;
         }
         
         .cart-count {
@@ -211,6 +214,7 @@
             overflow: hidden;
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
             transition: transform 0.3s;
+            cursor: pointer;
         }
         
         .category-card:hover {
@@ -309,6 +313,7 @@
             color: #ddd;
             text-decoration: none;
             transition: color 0.3s;
+            cursor: pointer;
         }
         
         .footer-links a:hover {
@@ -324,6 +329,7 @@
         .social-icons a {
             color: white;
             font-size: 1.5rem;
+            cursor: pointer;
         }
         
         .copyright {
@@ -374,10 +380,13 @@
             max-width: 500px;
             max-height: 90vh;
             overflow-y: auto;
+            position: relative;
         }
         
         .close-modal {
-            float: right;
+            position: absolute;
+            top: 15px;
+            right: 15px;
             font-size: 1.5rem;
             cursor: pointer;
         }
@@ -561,6 +570,7 @@
             color: var(--dark);
             text-decoration: none;
             transition: color 0.3s;
+            cursor: pointer;
         }
         
         .account-nav a:hover,
@@ -611,241 +621,1398 @@
             border-radius: 0 4px 4px 0;
             cursor: pointer;
         }
+        
+        /* Page Sections */
+        .page-section {
+            display: none;
+            padding: 2rem 0;
+        }
+        
+        .page-section.active {
+            display: block;
+        }
+        
+        /* Cart Page */
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            background: white;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+        }
+        
+        .cart-item-info {
+            flex: 1;
+        }
+        
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 1px solid #ddd;
+            background: white;
+            cursor: pointer;
+        }
+        
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--success);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 4px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+        
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        /* Tabs */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 1.5rem;
+        }
+        
+        .tab {
+            padding: 0.8rem 1.5rem;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .tab.active {
+            border-bottom: 3px solid var(--primary);
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
     </style>
 </head>
 <body>
     <!-- Header -->
     <header>
         <div class="container header-content">
-            <div class="logo">
+            <div class="logo" onclick="showPage('home')">
                 <i class="fas fa-beer"></i>
                 Quizwortel
             </div>
             <nav>
                 <ul>
-                    <li><a href="#" class="active">Home</a></li>
-                    <li><a href="#">Catalog</a></li>
-                    <li><a href="#">Contact</a></li>
-                    <li><a href="#">My Account</a></li>
+                    <li><a onclick="showPage('home')" class="nav-link active">Home</a></li>
+                    <li><a onclick="showPage('catalog')" class="nav-link">Catalog</a></li>
+                    <li><a onclick="showPage('contact')" class="nav-link">Contact</a></li>
+                    <li><a onclick="showPage('account')" class="nav-link">My Account</a></li>
                 </ul>
             </nav>
             <div class="search-cart">
                 <div class="search-bar">
-                    <input type="text" placeholder="Search quizzes...">
-                    <button><i class="fas fa-search"></i></button>
+                    <input type="text" placeholder="Search quizzes..." id="search-input">
+                    <button onclick="performSearch()"><i class="fas fa-search"></i></button>
                 </div>
-                <div class="cart-icon">
+                <div class="cart-icon" onclick="showPage('cart')">
                     <i class="fas fa-shopping-cart"></i>
-                    <span class="cart-count">3</span>
+                    <span class="cart-count">0</span>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="container">
-            <h1>Fun Nights with Friends</h1>
-            <p>Discover our wide range of pub quizzes for your next gathering. From general knowledge to specialized topics, we have something for everyone.</p>
-            <div class="cta-buttons">
-                <button class="btn btn-primary">Browse Catalog</button>
-                <button class="btn btn-secondary">Shop Now</button>
-            </div>
-        </div>
-    </section>
-
-    <!-- Categories Section -->
-    <section class="categories">
-        <div class="container">
-            <h2 class="section-title">Quiz Categories</h2>
-            <div class="category-grid">
-                <div class="category-card">
-                    <div class="category-img" style="background-image: url('https://images.unsplash.com/photo-1531058020387-3be344556be6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');"></div>
-                    <div class="category-info">
-                        <h3>General Knowledge</h3>
-                        <p>Test your knowledge on a wide range of topics</p>
-                    </div>
-                </div>
-                <div class="category-card">
-                    <div class="category-img" style="background-image: url('https://images.unsplash.com/photo-1461896836934-ffe607ba8211?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');"></div>
-                    <div class="category-info">
-                        <h3>Sports</h3>
-                        <p>From football to tennis, challenge your sports knowledge</p>
-                    </div>
-                </div>
-                <div class="category-card">
-                    <div class="category-img" style="background-image: url('https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');"></div>
-                    <div class="category-info">
-                        <h3>Music</h3>
-                        <p>Identify songs, artists, and music trivia</p>
-                    </div>
+    <!-- Home Page -->
+    <section id="home" class="page-section active">
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="container">
+                <h1>Fun Nights with Friends</h1>
+                <p>Discover our wide range of pub quizzes for your next gathering. From general knowledge to specialized topics, we have something for everyone.</p>
+                <div class="cta-buttons">
+                    <button class="btn btn-primary" onclick="showPage('catalog')">Browse Catalog</button>
+                    <button class="btn btn-secondary" onclick="showPage('catalog')">Shop Now</button>
                 </div>
             </div>
         </div>
-    </section>
 
-    <!-- Popular Quizzes -->
-    <section class="popular-quizzes">
-        <div class="container">
-            <h2 class="section-title">Popular Quizzes</h2>
-            <div class="quiz-grid">
-                <div class="quiz-card">
-                    <div class="quiz-img" style="background-image: url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');"></div>
-                    <div class="quiz-info">
-                        <h3>The Ultimate General Knowledge Quiz</h3>
-                        <p>Test your knowledge on a wide range of topics with this challenging quiz.</p>
-                        <div class="quiz-price">€12.99</div>
-                        <div class="quiz-actions">
-                            <button class="btn btn-primary">Add to Cart</button>
-                            <button class="btn btn-secondary">View Details</button>
+        <!-- Categories Section -->
+        <div class="categories">
+            <div class="container">
+                <h2 class="section-title">Quiz Categories</h2>
+                <div class="category-grid">
+                    <div class="category-card" onclick="filterByCategory('general')">
+                        <div class="category-img" style="background-image: url('https://images.unsplash.com/photo-1531058020387-3be344556be6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');"></div>
+                        <div class="category-info">
+                            <h3>General Knowledge</h3>
+                            <p>Test your knowledge on a wide range of topics</p>
                         </div>
                     </div>
-                </div>
-                <div class="quiz-card">
-                    <div class="quiz-img" style="background-image: url('https://images.unsplash.com/photo-1461896836934-ffe607ba8211?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');"></div>
-                    <div class="quiz-info">
-                        <h3>Champions League Football Quiz</h3>
-                        <p>Are you a true football fan? Test your knowledge of the Champions League.</p>
-                        <div class="quiz-price">€14.99</div>
-                        <div class="quiz-actions">
-                            <button class="btn btn-primary">Add to Cart</button>
-                            <button class="btn btn-secondary">View Details</button>
+                    <div class="category-card" onclick="filterByCategory('sports')">
+                        <div class="category-img" style="background-image: url('https://images.unsplash.com/photo-1461896836934-ffe607ba8211?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');"></div>
+                        <div class="category-info">
+                            <h3>Sports</h3>
+                            <p>From football to tennis, challenge your sports knowledge</p>
                         </div>
                     </div>
-                </div>
-                <div class="quiz-card">
-                    <div class="quiz-img" style="background-image: url('https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');"></div>
-                    <div class="quiz-info">
-                        <h3>80s Music Mania</h3>
-                        <p>Travel back to the 80s with this nostalgic music quiz.</p>
-                        <div class="quiz-price">€11.99</div>
-                        <div class="quiz-actions">
-                            <button class="btn btn-primary">Add to Cart</button>
-                            <button class="btn btn-secondary">View Details</button>
+                    <div class="category-card" onclick="filterByCategory('music')">
+                        <div class="category-img" style="background-image: url('https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');"></div>
+                        <div class="category-info">
+                            <h3>Music</h3>
+                            <p>Identify songs, artists, and music trivia</p>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    </section>
 
-    <!-- Newsletter -->
-    <section class="newsletter">
-        <div class="container">
-            <h2>Subscribe to Our Newsletter</h2>
-            <p>Get updates on new quizzes, special offers, and exclusive content.</p>
-            <form class="newsletter-form">
-                <input type="email" placeholder="Your email address">
-                <button type="submit">Subscribe</button>
-            </form>
+        <!-- Popular Quizzes -->
+        <div class="popular-quizzes">
+            <div class="container">
+                <h2 class="section-title">Popular Quizzes</h2>
+                <div class="quiz-grid" id="popular-quizzes">
+                    <!-- Popular quizzes will be dynamically inserted here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Recommended Quizzes -->
+        <div class="popular-quizzes">
+            <div class="container">
+                <h2 class="section-title">Recommended for You</h2>
+                <div class="quiz-grid" id="recommended-quizzes">
+                    <!-- Recommended quizzes will be dynamically inserted here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="newsletter">
+            <div class="container">
+                <h2>Subscribe to Our Newsletter</h2>
+                <p>Get updates on new quizzes, special offers, and exclusive content.</p>
+                <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer>
+    <!-- Catalog Page -->
+    <section id="catalog" class="page-section">
         <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>Quizwortel</h3>
-                    <p>Bringing fun and knowledge to your pub nights since 2015.</p>
-                    <div class="social-icons">
-                        <a href="#"><i class="fab fa-facebook"></i></a>
-                        <a href="#"><i class="fab fa-twitter"></i></a>
-                        <a href="#"><i class="fab fa-instagram"></i></a>
+            <div class="catalog-container">
+                <div class="filters">
+                    <h2>Filters</h2>
+                    <div class="filter-group">
+                        <h3>Categories</h3>
+                        <div class="filter-options">
+                            <label><input type="checkbox" name="category" value="general" onchange="applyFilters()"> General Knowledge</label>
+                            <label><input type="checkbox" name="category" value="sports" onchange="applyFilters()"> Sports</label>
+                            <label><input type="checkbox" name="category" value="music" onchange="applyFilters()"> Music</label>
+                            <label><input type="checkbox" name="category" value="movies" onchange="applyFilters()"> Movies</label>
+                            <label><input type="checkbox" name="category" value="history" onchange="applyFilters()"> History</label>
+                        </div>
+                    </div>
+                    <div class="filter-group">
+                        <h3>Price Range</h3>
+                        <div class="filter-options">
+                            <label><input type="radio" name="price" value="0-10" onchange="applyFilters()"> Under €10</label>
+                            <label><input type="radio" name="price" value="10-20" onchange="applyFilters()"> €10 - €20</label>
+                            <label><input type="radio" name="price" value="20+" onchange="applyFilters()"> Over €20</label>
+                        </div>
+                    </div>
+                    <div class="filter-group">
+                        <h3>Popular Tags</h3>
+                        <div class="filter-options">
+                            <label><input type="checkbox" name="tag" value="trivia" onchange="applyFilters()"> Trivia</label>
+                            <label><input type="checkbox" name="tag" value="challenging" onchange="applyFilters()"> Challenging</label>
+                            <label><input type="checkbox" name="tag" value="fun" onchange="applyFilters()"> Fun</label>
+                            <label><input type="checkbox" name="tag" value="educational" onchange="applyFilters()"> Educational</label>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="resetFilters()">Reset Filters</button>
+                </div>
+                <div class="catalog-content">
+                    <div class="catalog-header">
+                        <h2>Quiz Catalog</h2>
+                        <select class="sort-select" onchange="applyFilters()">
+                            <option value="popularity">Sort by: Popularity</option>
+                            <option value="price-low">Sort by: Price Low to High</option>
+                            <option value="price-high">Sort by: Price High to Low</option>
+                            <option value="newest">Sort by: Newest</option>
+                        </select>
+                    </div>
+                    <div class="quiz-grid" id="catalog-quizzes">
+                        <!-- Catalog quizzes will be dynamically inserted here -->
                     </div>
                 </div>
-                <div class="footer-section">
-                    <h3>Quick Links</h3>
-                    <ul class="footer-links">
-                        <li><a href="#">Home</a></li>
-                        <li><a href="#">Catalog</a></li>
-                        <li><a href="#">Contact</a></li>
-                        <li><a href="#">My Account</a></li>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Detail Page -->
+    <section id="quiz-detail" class="page-section">
+        <div class="container">
+            <button class="btn btn-secondary" onclick="showPage('catalog')">Back to Catalog</button>
+            <div class="quiz-detail" id="quiz-detail-content">
+                <!-- Quiz detail will be dynamically inserted here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Page -->
+    <section id="cart" class="page-section">
+        <div class="container">
+            <h2 class="section-title">Your Cart</h2>
+            <div id="cart-items">
+                <!-- Cart items will be dynamically inserted here -->
+            </div>
+            <div id="cart-empty" style="text-align: center; display: none;">
+                <h3>Your cart is empty</h3>
+                <p>Browse our catalog to find quizzes to add to your cart</p>
+                <button class="btn btn-primary" onclick="showPage('catalog')">Browse Catalog</button>
+            </div>
+            <div id="cart-total" style="text-align: right; margin-top: 2rem; display: none;">
+                <h3>Total: <span id="cart-total-amount">€0.00</span></h3>
+                <button class="btn btn-primary" onclick="showPage('checkout')">Proceed to Checkout</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checkout Page -->
+    <section id="checkout" class="page-section">
+        <div class="container">
+            <h2 class="section-title">Checkout</h2>
+            <div class="checkout-container">
+                <div class="checkout-form">
+                    <h3>Customer Information</h3>
+                    <form id="checkout-form" onsubmit="processCheckout(event)">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Shipping Address</label>
+                            <textarea id="address" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="city">City</label>
+                            <input type="text" id="city" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="zip">ZIP Code</label>
+                            <input type="text" id="zip" required>
+                        </div>
+                        
+                        <h3>Payment Method</h3>
+                        <div class="payment-methods">
+                            <div class="payment-method active" onclick="selectPayment('ideal')">
+                                <i class="fas fa-university"></i>
+                                <p>iDEAL</p>
+                            </div>
+                            <div class="payment-method" onclick="selectPayment('paypal')">
+                                <i class="fab fa-paypal"></i>
+                                <p>PayPal</p>
+                            </div>
+                            <div class="payment-method" onclick="selectPayment('creditcard')">
+                                <i class="far fa-credit-card"></i>
+                                <p>Credit Card</p>
+                            </div>
+                        </div>
+                        
+                        <input type="hidden" id="payment-method" value="ideal">
+                        
+                        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1.5rem;">Complete Purchase</button>
+                    </form>
+                </div>
+                <div class="checkout-summary">
+                    <h3>Order Summary</h3>
+                    <div id="checkout-items">
+                        <!-- Checkout items will be dynamically inserted here -->
+                    </div>
+                    <div class="summary-item">
+                        <span>Subtotal</span>
+                        <span id="checkout-subtotal">€0.00</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Shipping</span>
+                        <span>€2.99</span>
+                    </div>
+                    <div class="summary-item">
+                        <strong>Total</strong>
+                        <strong id="checkout-total">€0.00</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Account Page -->
+    <section id="account" class="page-section">
+        <div class="container">
+            <h2 class="section-title">My Account</h2>
+            <div class="account-container">
+                <div class="account-nav">
+                    <ul>
+                        <li><a class="account-tab active" onclick="showAccountTab('login')">Login</a></li>
+                        <li><a class="account-tab" onclick="showAccountTab('register')">Register</a></li>
+                        <li><a class="account-tab" onclick="showAccountTab('purchases')">My Purchases</a></li>
+                        <li><a class="account-tab" onclick="showAccountTab('downloads')">Downloads</a></li>
                     </ul>
                 </div>
-                <div class="footer-section">
-                    <h3>Legal</h3>
-                    <ul class="footer-links">
-                        <li><a href="#">Privacy Policy</a></li>
-                        <li><a href="#">Terms & Conditions</a></li>
-                        <li><a href="#">Refund Policy</a></li>
-                    </ul>
+                <div class="account-content">
+                    <div id="login-tab" class="tab-content active">
+                        <h3>Login to Your Account</h3>
+                        <form onsubmit="loginUser(event)">
+                            <div class="form-group">
+                                <label for="login-email">Email Address</label>
+                                <input type="email" id="login-email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="login-password">Password</label>
+                                <input type="password" id="login-password" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Login</button>
+                        </form>
+                    </div>
+                    <div id="register-tab" class="tab-content">
+                        <h3>Create an Account</h3>
+                        <form onsubmit="registerUser(event)">
+                            <div class="form-group">
+                                <label for="register-name">Full Name</label>
+                                <input type="text" id="register-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="register-email">Email Address</label>
+                                <input type="email" id="register-email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="register-password">Password</label>
+                                <input type="password" id="register-password" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="register-confirm">Confirm Password</label>
+                                <input type="password" id="register-confirm" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Register</button>
+                        </form>
+                    </div>
+                    <div id="purchases-tab" class="tab-content">
+                        <h3>Purchase History</h3>
+                        <div id="purchase-history">
+                            <!-- Purchase history will be dynamically inserted here -->
+                        </div>
+                    </div>
+                    <div id="downloads-tab" class="tab-content">
+                        <h3>My Downloads</h3>
+                        <div id="download-list">
+                            <!-- Download list will be dynamically inserted here -->
+                        </div>
+                    </div>
                 </div>
             </div>
-            <div class="copyright">
-                <p>&copy; 2023 Quizwortel Pub Quiz. All rights reserved.</p>
+        </div>
+    </section>
+
+    <!-- Contact Page -->
+    <section id="contact" class="page-section">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                <div>
+                    <h3>Get in Touch</h3>
+                    <form onsubmit="submitContactForm(event)">
+                        <div class="form-group">
+                            <label for="contact-name">Your Name</label>
+                            <input type="text" id="contact-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-email">Email Address</label>
+                            <input type="email" id="contact-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-message">Message</label>
+                            <textarea id="contact-message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                </div>
+                <div>
+                    <h3>Contact Information</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Quiz Street, Amsterdam, Netherlands</p>
+                    <p><i class="fas fa-phone"></i> +31 20 123 4567</p>
+                    <p><i class="fas fa-envelope"></i> info@quizwortel.com</p>
+                    
+                    <h3 style="margin-top: 2rem;">Business Hours</h3>
+                    <p>Monday-Friday: 9:00 AM - 5:00 PM</p>
+                    <p>Saturday: 10:00 AM - 3:00 PM</p>
+                    <p>Sunday: Closed</p>
+                </div>
             </div>
         </div>
-    </footer>
+    </section>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
 
     <!-- JavaScript -->
     <script>
-        // Simulated data for quizzes
-        const quizzes = [
-            { id: 1, title: "The Ultimate General Knowledge Quiz", price: 12.99, category: "general", tags: ["general", "knowledge", "trivia"] },
-            { id: 2, title: "Champions League Football Quiz", price: 14.99, category: "sports", tags: ["sports", "football", "champions league"] },
-            { id: 3, title: "80s Music Mania", price: 11.99, category: "music", tags: ["music", "80s", "retro"] },
-            { id: 4, title: "Movie Buff Challenge", price: 13.99, category: "movies", tags: ["movies", "cinema", "hollywood"] },
-            { id: 5, title: "World History Quiz", price: 12.99, category: "history", tags: ["history", "world", "education"] }
-        ];
+        // Application State
+        const state = {
+            currentUser: null,
+            cart: [],
+            purchasedQuizzes: [],
+            quizzes: [
+                { 
+                    id: 1, 
+                    title: "The Ultimate General Knowledge Quiz", 
+                    price: 12.99, 
+                    category: "general", 
+                    tags: ["general", "knowledge", "trivia"],
+                    image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80",
+                    description: "Test your knowledge on a wide range of topics with this challenging quiz. Perfect for pub nights with friends!",
+                    rounds: 8,
+                    duration: "60-90 minutes",
+                    popularity: 95
+                },
+                { 
+                    id: 2, 
+                    title: "Champions League Football Quiz", 
+                    price: 14.99, 
+                    category: "sports", 
+                    tags: ["sports", "football", "champions league"],
+                    image: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80",
+                    description: "Are you a true football fan? Test your knowledge of the Champions League with this comprehensive quiz.",
+                    rounds: 6,
+                    duration: "45-60 minutes",
+                    popularity: 87
+                },
+                { 
+                    id: 3, 
+                    title: "80s Music Mania", 
+                    price: 11.99, 
+                    category: "music", 
+                    tags: ["music", "80s", "retro"],
+                    image: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80",
+                    description: "Travel back to the 80s with this nostalgic music quiz. Features hits from Madonna, Michael Jackson, and more!",
+                    rounds: 5,
+                    duration: "45 minutes",
+                    popularity: 92
+                },
+                { 
+                    id: 4, 
+                    title: "Movie Buff Challenge", 
+                    price: 13.99, 
+                    category: "movies", 
+                    tags: ["movies", "cinema", "hollywood"],
+                    image: "https://images.unsplash.com/photo-1489599851395-5c0df57fe601?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1472&q=80",
+                    description: "Test your knowledge of classic and contemporary cinema with this challenging movie quiz.",
+                    rounds: 7,
+                    duration: "60-75 minutes",
+                    popularity: 78
+                },
+                { 
+                    id: 5, 
+                    title: "World History Quiz", 
+                    price: 12.99, 
+                    category: "history", 
+                    tags: ["history", "world", "education"],
+                    image: "https://images.unsplash.com/photo-1589652717521-10c0d092dea9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80",
+                    description: "Journey through time with this comprehensive world history quiz. From ancient civilizations to modern events.",
+                    rounds: 8,
+                    duration: "75-90 minutes",
+                    popularity: 82
+                },
+                { 
+                    id: 6, 
+                    title: "Science & Technology Quiz", 
+                    price: 15.99, 
+                    category: "science", 
+                    tags: ["science", "technology", "innovation"],
+                    image: "https://images.unsplash.com/photo-1505506874110-6a7a69069a08?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1467&q=80",
+                    description: "Test your knowledge of scientific discoveries and technological innovations with this challenging quiz.",
+                    rounds: 6,
+                    duration: "60 minutes",
+                    popularity: 75
+                }
+            ],
+            users: [
+                { id: 1, email: "demo@quizwortel.com", password: "password", name: "Demo User", purchases: [1, 3] }
+            ],
+            reviews: [
+                { quizId: 1, userId: 1, rating: 5, comment: "Great quiz! My friends loved it.", date: "2023-05-15" },
+                { quizId: 2, userId: 1, rating: 4, comment: "Challenging but fun. Would recommend!", date: "2023-06-20" }
+            ],
+            newsletterSubscribers: []
+        };
 
-        // Cart functionality
-        let cart = [];
-        
         // DOM Content Loaded
         document.addEventListener('DOMContentLoaded', function() {
-            // Add to cart buttons
-            const addToCartButtons = document.querySelectorAll('.btn-primary');
-            addToCartButtons.forEach(button => {
-                button.addEventListener('click', function() {
-                    const quizCard = this.closest('.quiz-card');
-                    const quizTitle = quizCard.querySelector('h3').textContent;
-                    const quizPrice = parseFloat(quizCard.querySelector('.quiz-price').textContent.replace('€', ''));
+            // Initialize the application
+            loadStateFromStorage();
+            renderHomePage();
+            updateCartUI();
+            
+            // Check if user is logged in
+            if (state.currentUser) {
+                updateAccountUI();
+            }
+            
+            // Set up event listeners
+            document.getElementById('search-input').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+        });
+
+        // Load state from localStorage
+        function loadStateFromStorage() {
+            const savedState = localStorage.getItem('quizwortelState');
+            if (savedState) {
+                const parsedState = JSON.parse(savedState);
+                Object.assign(state, parsedState);
+            }
+        }
+
+        // Save state to localStorage
+        function saveStateToStorage() {
+            localStorage.setItem('quizwortelState', JSON.stringify(state));
+        }
+
+        // Show toast notification
+        function showToast(message, isSuccess = true) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.style.background = isSuccess ? 'var(--success)' : 'var(--accent)';
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Navigation functions
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page-section').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Update navigation
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Render page content
+            switch(pageId) {
+                case 'home':
+                    renderHomePage();
+                    break;
+                case 'catalog':
+                    renderCatalogPage();
+                    break;
+                case 'cart':
+                    renderCartPage();
+                    break;
+                case 'account':
+                    renderAccountPage();
+                    break;
+            }
+        }
+
+        function renderHomePage() {
+            renderPopularQuizzes();
+            renderRecommendedQuizzes();
+        }
+
+        function renderPopularQuizzes() {
+            const container = document.getElementById('popular-quizzes');
+            container.innerHTML = '';
+            
+            // Get 3 most popular quizzes
+            const popularQuizzes = [...state.quizzes]
+                .sort((a, b) => b.popularity - a.popularity)
+                .slice(0, 3);
+            
+            popularQuizzes.forEach(quiz => {
+                container.innerHTML += `
+                    <div class="quiz-card">
+                        <div class="quiz-img" style="background-image: url('${quiz.image}');"></div>
+                        <div class="quiz-info">
+                            <h3>${quiz.title}</h3>
+                            <p>${quiz.description}</p>
+                            <div class="quiz-price">€${quiz.price.toFixed(2)}</div>
+                            <div class="quiz-actions">
+                                <button class="btn btn-primary" onclick="addToCart(${quiz.id})">Add to Cart</button>
+                                <button class="btn btn-secondary" onclick="showQuizDetail(${quiz.id})">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function renderRecommendedQuizzes() {
+            const container = document.getElementById('recommended-quizzes');
+            container.innerHTML = '';
+            
+            // If user is logged in and has purchases, recommend similar quizzes
+            let recommendedQuizzes = [];
+            
+            if (state.currentUser) {
+                const userPurchases = state.purchasedQuizzes.filter(pq => pq.userId === state.currentUser.id);
+                
+                if (userPurchases.length > 0) {
+                    // Get categories of purchased quizzes
+                    const purchasedCategories = userPurchases.map(pq => {
+                        const quiz = state.quizzes.find(q => q.id === pq.quizId);
+                        return quiz ? quiz.category : null;
+                    }).filter(c => c !== null);
                     
-                    // Add to cart
-                    cart.push({ title: quizTitle, price: quizPrice });
+                    // Recommend quizzes from same categories
+                    recommendedQuizzes = state.quizzes
+                        .filter(q => purchasedCategories.includes(q.category) && 
+                                    !userPurchases.some(pq => pq.quizId === q.id))
+                        .slice(0, 3);
+                }
+            }
+            
+            // If no recommendations based on purchases, show popular ones
+            if (recommendedQuizzes.length === 0) {
+                recommendedQuizzes = [...state.quizzes]
+                    .sort((a, b) => b.popularity - a.popularity)
+                    .slice(0, 3);
+            }
+            
+            recommendedQuizzes.forEach(quiz => {
+                container.innerHTML += `
+                    <div class="quiz-card">
+                        <div class="quiz-img" style="background-image: url('${quiz.image}');"></div>
+                        <div class="quiz-info">
+                            <h3>${quiz.title}</h3>
+                            <p>${quiz.description}</p>
+                            <div class="quiz-price">€${quiz.price.toFixed(2)}</div>
+                            <div class="quiz-actions">
+                                <button class="btn btn-primary" onclick="addToCart(${quiz.id})">Add to Cart</button>
+                                <button class="btn btn-secondary" onclick="showQuizDetail(${quiz.id})">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function renderCatalogPage() {
+            const container = document.getElementById('catalog-quizzes');
+            container.innerHTML = '';
+            
+            // Get filtered quizzes
+            const filteredQuizzes = filterQuizzes();
+            
+            if (filteredQuizzes.length === 0) {
+                container.innerHTML = '<p>No quizzes match your filters. Try adjusting your criteria.</p>';
+                return;
+            }
+            
+            filteredQuizzes.forEach(quiz => {
+                // Check if user already purchased this quiz
+                const isPurchased = state.currentUser && 
+                    state.purchasedQuizzes.some(pq => 
+                        pq.userId === state.currentUser.id && pq.quizId === quiz.id);
+                
+                container.innerHTML += `
+                    <div class="quiz-card">
+                        <div class="quiz-img" style="background-image: url('${quiz.image}');"></div>
+                        <div class="quiz-info">
+                            <h3>${quiz.title}</h3>
+                            <p>${quiz.description}</p>
+                            <div class="quiz-price">€${quiz.price.toFixed(2)}</div>
+                            <div class="quiz-actions">
+                                ${isPurchased ? 
+                                    '<button class="btn btn-primary" disabled>Already Purchased</button>' : 
+                                    `<button class="btn btn-primary" onclick="addToCart(${quiz.id})">Add to Cart</button>`
+                                }
+                                <button class="btn btn-secondary" onclick="showQuizDetail(${quiz.id})">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function filterQuizzes() {
+            let filtered = [...state.quizzes];
+            
+            // Category filter
+            const categoryFilters = Array.from(document.querySelectorAll('input[name="category"]:checked'))
+                .map(input => input.value);
+                
+            if (categoryFilters.length > 0) {
+                filtered = filtered.filter(quiz => categoryFilters.includes(quiz.category));
+            }
+            
+            // Price filter
+            const priceFilter = document.querySelector('input[name="price"]:checked');
+            if (priceFilter) {
+                const [min, max] = priceFilter.value.split('-').map(Number);
+                filtered = filtered.filter(quiz => {
+                    if (max) {
+                        return quiz.price >= min && quiz.price <= max;
+                    } else {
+                        return quiz.price >= min;
+                    }
+                });
+            }
+            
+            // Tag filter
+            const tagFilters = Array.from(document.querySelectorAll('input[name="tag"]:checked'))
+                .map(input => input.value);
+                
+            if (tagFilters.length > 0) {
+                filtered = filtered.filter(quiz => 
+                    tagFilters.some(tag => quiz.tags.includes(tag))
+                );
+            }
+            
+            // Sort
+            const sortBy = document.querySelector('.sort-select').value;
+            switch(sortBy) {
+                case 'price-low':
+                    filtered.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-high':
+                    filtered.sort((a, b) => b.price - a.price);
+                    break;
+                case 'newest':
+                    // Since we don't have dates, sort by ID (assuming newer ones have higher IDs)
+                    filtered.sort((a, b) => b.id - a.id);
+                    break;
+                default: // popularity
+                    filtered.sort((a, b) => b.popularity - a.popularity);
+            }
+            
+            return filtered;
+        }
+
+        function applyFilters() {
+            renderCatalogPage();
+        }
+
+        function resetFilters() {
+            document.querySelectorAll('input[name="category"]').forEach(input => input.checked = false);
+            document.querySelectorAll('input[name="price"]').forEach(input => input.checked = false);
+            document.querySelectorAll('input[name="tag"]').forEach(input => input.checked = false);
+            document.querySelector('.sort-select').value = 'popularity';
+            
+            renderCatalogPage();
+        }
+
+        function filterByCategory(category) {
+            // Uncheck all category filters first
+            document.querySelectorAll('input[name="category"]').forEach(input => input.checked = false);
+            
+            // Check the selected category
+            const categoryInput = document.querySelector(`input[name="category"][value="${category}"]`);
+            if (categoryInput) {
+                categoryInput.checked = true;
+            }
+            
+            showPage('catalog');
+            applyFilters();
+        }
+
+        function performSearch() {
+            const query = document.getElementById('search-input').value.toLowerCase().trim();
+            
+            if (query === '') {
+                showToast('Please enter a search term');
+                return;
+            }
+            
+            // For demo purposes, we'll just show the catalog and filter by the search term
+            showPage('catalog');
+            
+            // Simulate search by filtering
+            const filteredQuizzes = state.quizzes.filter(quiz => 
+                quiz.title.toLowerCase().includes(query) || 
+                quiz.description.toLowerCase().includes(query) ||
+                quiz.tags.some(tag => tag.toLowerCase().includes(query))
+            );
+            
+            const container = document.getElementById('catalog-quizzes');
+            container.innerHTML = '';
+            
+            if (filteredQuizzes.length === 0) {
+                container.innerHTML = `<p>No quizzes found for "${query}". Try a different search term.</p>`;
+                return;
+            }
+            
+            filteredQuizzes.forEach(quiz => {
+                container.innerHTML += `
+                    <div class="quiz-card">
+                        <div class="quiz-img" style="background-image: url('${quiz.image}');"></div>
+                        <div class="quiz-info">
+                            <h3>${quiz.title}</h3>
+                            <p>${quiz.description}</p>
+                            <div class="quiz-price">€${quiz.price.toFixed(2)}</div>
+                            <div class="quiz-actions">
+                                <button class="btn btn-primary" onclick="addToCart(${quiz.id})">Add to Cart</button>
+                                <button class="btn btn-secondary" onclick="showQuizDetail(${quiz.id})">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            showToast(`Found ${filteredQuizzes.length} quizzes for "${query}"`);
+        }
+
+        function showQuizDetail(quizId) {
+            const quiz = state.quizzes.find(q => q.id === quizId);
+            if (!quiz) return;
+            
+            const container = document.getElementById('quiz-detail-content');
+            
+            // Check if user already purchased this quiz
+            const isPurchased = state.currentUser && 
+                state.purchasedQuizzes.some(pq => 
+                    pq.userId === state.currentUser.id && pq.quizId === quiz.id);
+            
+            // Get reviews for this quiz
+            const quizReviews = state.reviews.filter(r => r.quizId === quizId);
+            const averageRating = quizReviews.length > 0 ? 
+                (quizReviews.reduce((sum, review) => sum + review.rating, 0) / quizReviews.length).toFixed(1) : 
+                'No ratings yet';
+            
+            container.innerHTML = `
+                <div class="quiz-main">
+                    <img src="${quiz.image}" alt="${quiz.title}">
+                    <h2>${quiz.title}</h2>
+                    <p>${quiz.description}</p>
+                    <p><strong>Number of rounds:</strong> ${quiz.rounds}</p>
+                    <p><strong>Duration:</strong> ${quiz.duration}</p>
                     
-                    // Update cart count
-                    const cartCount = document.querySelector('.cart-count');
-                    cartCount.textContent = cart.length;
+                    <h3>Reviews</h3>
+                    ${quizReviews.length > 0 ? 
+                        quizReviews.map(review => `
+                            <div class="review">
+                                <div class="review-header">
+                                    <span>${getUserEmail(review.userId)}</span>
+                                    <div class="stars">${'★'.repeat(review.rating)}${'☆'.repeat(5 - review.rating)}</div>
+                                </div>
+                                <p>${review.comment}</p>
+                                <small>${review.date}</small>
+                            </div>
+                        `).join('') : 
+                        '<p>No reviews yet. Be the first to review this quiz!</p>'
+                    }
                     
-                    // Show confirmation
-                    alert(`${quizTitle} has been added to your cart!`);
+                    ${isPurchased ? `
+                        <div style="margin-top: 2rem;">
+                            <h3>Leave a Review</h3>
+                            <form onsubmit="submitReview(event, ${quiz.id})">
+                                <div class="form-group">
+                                    <label>Rating</label>
+                                    <select id="review-rating" required>
+                                        <option value="">Select rating</option>
+                                        <option value="5">5 Stars</option>
+                                        <option value="4">4 Stars</option>
+                                        <option value="3">3 Stars</option>
+                                        <option value="2">2 Stars</option>
+                                        <option value="1">1 Star</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="review-comment">Your Review</label>
+                                    <textarea id="review-comment" rows="4" required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Submit Review</button>
+                            </form>
+                        </div>
+                    ` : ''}
+                </div>
+                <div class="quiz-sidebar">
+                    <div class="price-tag">€${quiz.price.toFixed(2)}</div>
+                    ${isPurchased ? 
+                        '<button class="btn btn-primary" disabled>Already Purchased</button>' :
+                        `<button class="btn btn-primary" onclick="addToCart(${quiz.id})">Add to Cart</button>`
+                    }
+                    <div style="margin-top: 1.5rem;">
+                        <p><strong>Average Rating:</strong> ${averageRating}</p>
+                        <p><strong>Category:</strong> ${quiz.category.charAt(0).toUpperCase() + quiz.category.slice(1)}</p>
+                    </div>
+                </div>
+            `;
+            
+            showPage('quiz-detail');
+        }
+
+        function getUserEmail(userId) {
+            const user = state.users.find(u => u.id === userId);
+            return user ? user.email : 'Unknown User';
+        }
+
+        function submitReview(event, quizId) {
+            event.preventDefault();
+            
+            if (!state.currentUser) {
+                showToast('Please log in to submit a review', false);
+                return;
+            }
+            
+            const rating = parseInt(document.getElementById('review-rating').value);
+            const comment = document.getElementById('review-comment').value;
+            
+            // Add new review
+            state.reviews.push({
+                quizId: quizId,
+                userId: state.currentUser.id,
+                rating: rating,
+                comment: comment,
+                date: new Date().toISOString().split('T')[0]
+            });
+            
+            saveStateToStorage();
+            showToast('Thank you for your review!');
+            
+            // Reset form
+            document.getElementById('review-rating').value = '';
+            document.getElementById('review-comment').value = '';
+            
+            // Update quiz detail
+            showQuizDetail(quizId);
+        }
+
+        function addToCart(quizId) {
+            const quiz = state.quizzes.find(q => q.id === quizId);
+            if (!quiz) return;
+            
+            // Check if already in cart
+            const existingItem = state.cart.find(item => item.quizId === quizId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                state.cart.push({
+                    quizId: quizId,
+                    quantity: 1,
+                    addedAt: new Date().toISOString()
+                });
+            }
+            
+            saveStateToStorage();
+            updateCartUI();
+            showToast(`Added ${quiz.title} to cart`);
+        }
+
+        function updateCartUI() {
+            // Update cart count
+            const totalItems = state.cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.querySelector('.cart-count').textContent = totalItems;
+        }
+
+        function renderCartPage() {
+            const container = document.getElementById('cart-items');
+            const emptyMessage = document.getElementById('cart-empty');
+            const totalSection = document.getElementById('cart-total');
+            const totalAmount = document.getElementById('cart-total-amount');
+            
+            container.innerHTML = '';
+            
+            if (state.cart.length === 0) {
+                emptyMessage.style.display = 'block';
+                totalSection.style.display = 'none';
+                return;
+            }
+            
+            emptyMessage.style.display = 'none';
+            totalSection.style.display = 'block';
+            
+            let total = 0;
+            
+            state.cart.forEach(item => {
+                const quiz = state.quizzes.find(q => q.id === item.quizId);
+                if (!quiz) return;
+                
+                const itemTotal = quiz.price * item.quantity;
+                total += itemTotal;
+                
+                container.innerHTML += `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <h3>${quiz.title}</h3>
+                            <p>€${quiz.price.toFixed(2)} each</p>
+                        </div>
+                        <div class="cart-item-actions">
+                            <div class="quantity-control">
+                                <button class="quantity-btn" onclick="updateCartItemQuantity(${quiz.id}, ${item.quantity - 1})">-</button>
+                                <span>${item.quantity}</span>
+                                <button class="quantity-btn" onclick="updateCartItemQuantity(${quiz.id}, ${item.quantity + 1})">+</button>
+                            </div>
+                            <div>€${itemTotal.toFixed(2)}</div>
+                            <button class="btn btn-secondary" onclick="removeFromCart(${quiz.id})">Remove</button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            // Add shipping cost
+            total += 2.99;
+            totalAmount.textContent = `€${total.toFixed(2)}`;
+        }
+
+        function updateCartItemQuantity(quizId, newQuantity) {
+            if (newQuantity < 1) {
+                removeFromCart(quizId);
+                return;
+            }
+            
+            const cartItem = state.cart.find(item => item.quizId === quizId);
+            if (cartItem) {
+                cartItem.quantity = newQuantity;
+                saveStateToStorage();
+                renderCartPage();
+                updateCartUI();
+            }
+        }
+
+        function removeFromCart(quizId) {
+            state.cart = state.cart.filter(item => item.quizId !== quizId);
+            saveStateToStorage();
+            renderCartPage();
+            updateCartUI();
+            showToast('Item removed from cart');
+        }
+
+        function processCheckout(event) {
+            event.preventDefault();
+            
+            if (state.cart.length === 0) {
+                showToast('Your cart is empty', false);
+                return;
+            }
+            
+            if (!state.currentUser) {
+                showToast('Please create an account or log in to complete your purchase', false);
+                showPage('account');
+                return;
+            }
+            
+            // Process the order
+            const order = {
+                id: Date.now(),
+                date: new Date().toISOString(),
+                items: [...state.cart],
+                total: calculateCartTotal() + 2.99, // Including shipping
+                status: 'completed'
+            };
+            
+            // Add to purchased quizzes
+            state.cart.forEach(item => {
+                state.purchasedQuizzes.push({
+                    userId: state.currentUser.id,
+                    quizId: item.quizId,
+                    orderId: order.id,
+                    downloadCount: 0,
+                    purchasedAt: new Date().toISOString()
                 });
             });
             
-            // Newsletter form submission
-            const newsletterForm = document.querySelector('.newsletter-form');
-            newsletterForm.addEventListener('submit', function(e) {
-                e.preventDefault();
-                const email = this.querySelector('input').value;
-                if (email) {
-                    alert(`Thank you for subscribing with ${email}!`);
-                    this.querySelector('input').value = '';
-                }
+            // Clear cart
+            state.cart = [];
+            saveStateToStorage();
+            updateCartUI();
+            
+            // Show confirmation
+            showToast('Order completed successfully! Your quizzes are now available in your account.');
+            
+            // Redirect to account page
+            showPage('account');
+            showAccountTab('downloads');
+        }
+
+        function calculateCartTotal() {
+            return state.cart.reduce((total, item) => {
+                const quiz = state.quizzes.find(q => q.id === item.quizId);
+                return total + (quiz ? quiz.price * item.quantity : 0);
+            }, 0);
+        }
+
+        function selectPayment(method) {
+            document.getElementById('payment-method').value = method;
+            
+            // Update UI
+            document.querySelectorAll('.payment-method').forEach(el => {
+                el.classList.remove('active');
             });
             
-            // Search functionality
-            const searchInput = document.querySelector('.search-bar input');
-            const searchButton = document.querySelector('.search-bar button');
-            
-            searchButton.addEventListener('click', function() {
-                performSearch(searchInput.value);
+            document.querySelector(`.payment-method[onclick="selectPayment('${method}')"]`).classList.add('active');
+        }
+
+        function renderAccountPage() {
+            // Nothing special to render here, tabs handle content
+        }
+
+        function showAccountTab(tabId) {
+            // Update tab UI
+            document.querySelectorAll('.account-tab').forEach(tab => {
+                tab.classList.remove('active');
             });
             
-            searchInput.addEventListener('keypress', function(e) {
-                if (e.key === 'Enter') {
-                    performSearch(this.value);
-                }
+            document.querySelector(`.account-tab[onclick="showAccountTab('${tabId}')"]`).classList.add('active');
+            
+            // Show tab content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
             });
             
-            function performSearch(query) {
-                if (query.trim() !== '') {
-                    alert(`Searching for: ${query}`);
-                    // In a real implementation, this would filter and display results
-                }
+            document.getElementById(`${tabId}-tab`).classList.add('active');
+            
+            // Load tab content if needed
+            if (tabId === 'purchases') {
+                renderPurchaseHistory();
+            } else if (tabId === 'downloads') {
+                renderDownloadList();
             }
-        });
+        }
+
+        function loginUser(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            const user = state.users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                state.currentUser = user;
+                saveStateToStorage();
+                showToast('Login successful!');
+                updateAccountUI();
+            } else {
+                showToast('Invalid email or password', false);
+            }
+        }
+
+        function registerUser(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('register-name').value;
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+            const confirm = document.getElementById('register-confirm').value;
+            
+            if (password !== confirm) {
+                showToast('Passwords do not match', false);
+                return;
+            }
+            
+            // Check if user already exists
+            if (state.users.some(u => u.email === email)) {
+                showToast('User with this email already exists', false);
+                return;
+            }
+            
+            // Create new user
+            const newUser = {
+                id: Date.now(),
+                name: name,
+                email: email,
+                password: password,
+                purchases: []
+            };
+            
+            state.users.push(newUser);
+            state.currentUser = newUser;
+            saveStateToStorage();
+            
+            showToast('Account created successfully!');
+            updateAccountUI();
+            
+            // Clear form
+            document.getElementById('register-name').value = '';
+            document.getElementById('register-email').value = '';
+            document.getElementById('register-password').value = '';
+            document.getElementById('register-confirm').value = '';
+        }
+
+        function updateAccountUI() {
+            if (state.currentUser) {
+                document.querySelector('.nav-link[onclick="showPage(\'account\')"]')
+                    .textContent = `Welcome, ${state.currentUser.name.split(' ')[0]}`;
+            }
+        }
+
+        function renderPurchaseHistory() {
+            const container = document.getElementById('purchase-history');
+            
+            if (!state.currentUser) {
+                container.innerHTML = '<p>Please log in to view your purchase history.</p>';
+                return;
+            }
+            
+            const userPurchases = state.purchasedQuizzes
+                .filter(pq => pq.userId === state.currentUser.id)
+                .sort((a, b) => new Date(b.purchasedAt) - new Date(a.purchasedAt));
+            
+            if (userPurchases.length === 0) {
+                container.innerHTML = '<p>You haven\'t purchased any quizzes yet.</p>';
+                return;
+            }
+            
+            container.innerHTML = '';
+            
+            userPurchases.forEach(purchase => {
+                const quiz = state.quizzes.find(q => q.id === purchase.quizId);
+                if (!quiz) return;
+                
+                container.innerHTML += `
+                    <div class="purchased-quiz">
+                        <div>
+                            <h4>${quiz.title}</h4>
+                            <p>Purchased on: ${new Date(purchase.purchasedAt).toLocaleDateString()}</p>
+                        </div>
+                        <div>
+                            <button class="btn btn-primary" onclick="downloadQuiz(${quiz.id})">Download</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function renderDownloadList() {
+            const container = document.getElementById('download-list');
+            
+            if (!state.currentUser) {
+                container.innerHTML = '<p>Please log in to view your downloads.</p>';
+                return;
+            }
+            
+            const userPurchases = state.purchasedQuizzes
+                .filter(pq => pq.userId === state.currentUser.id);
+            
+            if (userPurchases.length === 0) {
+                container.innerHTML = '<p>You haven\'t purchased any quizzes yet.</p>';
+                return;
+            }
+            
+            container.innerHTML = '';
+            
+            userPurchases.forEach(purchase => {
+                const quiz = state.quizzes.find(q => q.id === purchase.quizId);
+                if (!quiz) return;
+                
+                container.innerHTML += `
+                    <div class="purchased-quiz">
+                        <div>
+                            <h4>${quiz.title}</h4>
+                            <p>Downloads remaining: ${5 - purchase.downloadCount}</p>
+                        </div>
+                        <div>
+                            <button class="btn btn-primary" onclick="downloadQuiz(${quiz.id})" 
+                                ${purchase.downloadCount >= 5 ? 'disabled' : ''}>
+                                Download
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function downloadQuiz(quizId) {
+            if (!state.currentUser) return;
+            
+            const purchase = state.purchasedQuizzes.find(pq => 
+                pq.userId === state.currentUser.id && pq.quizId === quizId);
+            
+            if (!purchase) return;
+            
+            if (purchase.downloadCount >= 5) {
+                showToast('You have reached the download limit for this quiz', false);
+                return;
+            }
+            
+            // Update download count
+            purchase.downloadCount++;
+            saveStateToStorage();
+            
+            // Simulate download
+            const quiz = state.quizzes.find(q => q.id === quizId);
+            showToast(`Downloading ${quiz.title}...`);
+            
+            // Update UI
+            renderDownloadList();
+        }
+
+        function subscribeNewsletter(event) {
+            event.preventDefault();
+            
+            const emailInput = event.target.querySelector('input[type="email"]');
+            const email = emailInput.value;
+            
+            if (state.newsletterSubscribers.includes(email)) {
+                showToast('This email is already subscribed', false);
+                return;
+            }
+            
+            state.newsletterSubscribers.push(email);
+            saveStateToStorage();
+            
+            showToast('Thank you for subscribing to our newsletter!');
+            emailInput.value = '';
+        }
+
+        function submitContactForm(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('contact-name').value;
+            const email = document.getElementById('contact-email').value;
+            const message = document.getElementById('contact-message').value;
+            
+            // In a real application, this would send the data to a server
+            // For this demo, we'll just show a confirmation message
+            
+            showToast('Thank you for your message! We will get back to you soon.');
+            
+            // Clear form
+            document.getElementById('contact-name').value = '';
+            document.getElementById('contact-email').value = '';
+            document.getElementById('contact-message').value = '';
+        }
     </script>
 </body>
 </html>
